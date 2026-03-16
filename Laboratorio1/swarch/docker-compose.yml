@@ -1,0 +1,20 @@
+services:
+  swarch-mo:
+    build: .
+    ports:
+      - "8080:5000"
+    depends_on:
+      - swarch-db
+    environment:
+      - DATABASE_URL=mysql+mysqldb://root:123@swarch-db:3306/swarch_db
+    volumes:
+      - .:/app
+    restart: on-failure
+
+  swarch-db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: 123
+      MYSQL_DATABASE: swarch_db
+    ports:
+      - "3306:3306"
